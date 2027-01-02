@@ -479,6 +479,11 @@ struct PreviewPage: View {
             // The notice over a page and over a sheet, to see where it shows.
             case "notice": StartView(capture: capture).onAppear { Notices.shared.show(Notice(String(localized: "Nothing was found in the screenshots."), failed: true)) }
             case "success": StartView(capture: capture).onAppear { Notices.shared.show(Notice(String(localized: "Screenshots read"))) }
+            // The answer to a screenshot of an item in another language than English, and its whole text when it is tapped.
+            case "language": StartView(capture: capture).onAppear { Notices.shared.show(Notice(OtherLanguage.title, detail: OtherLanguage.detail, failed: true)) }
+            case "languageopen": StartView(capture: capture).alert(OtherLanguage.title, isPresented: .constant(true)) { Button("OK") {} } message: {
+                Text(verbatim: String(localized: "\(1) of \(1) screenshots could be opened.") + "\n" + OtherLanguage.detail)
+            }
             case "sheet": SheetPage(capture: capture)
             // The introduction over Start, as the first launch shows it.
             case "intro": StartView(capture: capture).sheet(isPresented: .constant(true)) { IntroView() }

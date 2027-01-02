@@ -174,4 +174,41 @@ final class OtherLanguageTests: XCTestCase {
         XCTAssertFalse(OtherLanguage.isItem(german.map { ($0.box.offsetBy(dx: 0, dy: 0.35), $0.text) }))
         XCTAssertFalse(OtherLanguage.isItem([]))
     }
+
+    func testIsToldOnceAndAtTheSecondLook() {
+        var teller = OtherLanguageTeller()
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        func look(_ other: Bool, english: Bool = false, _ at: Double) -> Bool { teller.tells(other: other, english: english, seen: start + at) }
+        XCTAssertFalse(look(true, 0))
+        XCTAssertTrue(teller.doubtful)
+        XCTAssertFalse(look(false, 1), "the page went away")
+        XCTAssertFalse(teller.doubtful)
+        XCTAssertFalse(look(true, 2))
+        XCTAssertTrue(look(true, 3))
+        for at in 4...9 { XCTAssertFalse(look(true, Double(at)), "once a capture") }
+        XCTAssertFalse(teller.doubtful)
+    }
+
+    func testIsNotToldRightAfterAPageInEnglish() {
+        var teller = OtherLanguageTeller()
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        XCTAssertFalse(teller.tells(other: false, english: true, seen: start))
+        for at in [-5.0, 1, 2, 19] { XCTAssertFalse(teller.tells(other: true, english: false, seen: start + at)) }
+        XCTAssertFalse(teller.doubtful)
+        XCTAssertFalse(teller.tells(other: true, english: false, seen: start + 21))
+        XCTAssertTrue(teller.tells(other: true, english: false, seen: start + 22))
+    }
+
+    func testFitsANotification() {
+        XCTAssertLessThanOrEqual(OtherLanguage.detail.count, 255)
+        XCTAssertLessThanOrEqual(Announcer.foreignName.detail.count, 255)
+    }
+
+    func testANameWithOtherLettersIsForeign() {
+        for name in ["Túnica de Acólito", "Меч Маммона", "슈페리어", "Superior Schädel"] { XCTAssertTrue(Catalog.bundled.isForeign(name), name) }
+        for name in ["Mochi’s Sweetroll", "Mochi's Sweetroll", "Godforged Angelic Arisen Qatvanga", "Bag of Tricks (2)", "Scudo di Macha"] {
+            XCTAssertFalse(Catalog.bundled.isForeign(name), name)
+        }
+        XCTAssertFalse(Catalog.bundled.items.contains { Catalog.bundled.isForeign($0.name) })
+    }
 }

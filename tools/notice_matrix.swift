@@ -5,11 +5,12 @@
 // the second with what lies under the notice left out (Sources/GogglesCore/OwnNotices.swift).
 //
 //   swiftc -O -parse-as-library -o local/notice_matrix tools/notice_matrix.swift Sources/GogglesCore/*.swift
-//   local/notice_matrix [--each N] [--say] Sources/GogglesCore/Resources/items.json PICTURE...
+//   local/notice_matrix [--each N] [--say] [--real] [--draw FOLDER] Sources/GogglesCore/Resources/items.json PICTURE...
 //
 // The pictures are sorted into kinds by what the readers make of them bare, and N of each kind are used (12). The notice
 // is drawn: the shape, the places and the letters are measured on the phone's pictures of 2026-12-30, the screen under it
 // is the game's own. --say names what was wrong; the output then holds other players' names.
+// With --draw FOLDER each notice is drawn over the first picture, and saved as KIND.png in the folder, and nothing is read.
 // With --real the pictures are read as they are, each with the notices as sent, and the ones where one was found are listed.
 
 import AppKit
@@ -37,6 +38,10 @@ let notices: [(kind: String, title: String, body: String)] = [
     ("ranks", "Rank saved", "Global #1203 · Regional #44 · Competitive #310. Keep scrolling to add the rest of the record."),
     ("record", "Player record saved", "212 values read today."),
     ("raid", "Raid started: Fallen Titan", "2 000 000 orns. 6 000 000 today."),
+    ("language", "Orna is not in English", "Goggles can only read the game in English. Change Language in Orna, under Options, Gameplay. Items with a quality keep their names."),
+    ("language sv", "Orna är inte på engelska", "Goggles kan bara läsa spelet på engelska. Byt Language i Orna, under Options, Gameplay. Föremål med kvalitet behåller sina namn."),
+    ("name", "Name not in English", "Goggles only knows the English names. An item with a quality keeps the name it had when you found it."),
+    ("name sv", "Namnet är inte på engelska", "Goggles känner bara till de engelska namnen. Ett föremål med kvalitet behåller det namn det hade när du hittade det."),
 ]
 
 /// The notice as iOS draws it, in the pixels of a phone 1206 wide.
@@ -105,11 +110,25 @@ struct Drawn: View {
         setvbuf(stdout, nil, _IOLBF, 0)
         var arguments = Array(CommandLine.arguments.dropFirst()), each = 12
         if let at = arguments.firstIndex(of: "--each"), at + 1 < arguments.count, let number = Int(arguments[at + 1]) { each = number; arguments.removeSubrange(at...(at + 1)) }
+        var folder: URL?
+        if let at = arguments.firstIndex(of: "--draw"), at + 1 < arguments.count { folder = URL(fileURLWithPath: arguments[at + 1]); arguments.removeSubrange(at...(at + 1)) }
         let say = arguments.contains("--say"), real = arguments.contains("--real")
         arguments.removeAll { ["--say", "--real"].contains($0) }
         guard arguments.count > 1, arguments[0].hasSuffix("items.json"), !arguments.contains(where: { $0.hasPrefix("-") }) else {
-            print("usage: notice_matrix [--each N] [--say] [--real] ITEMS.json PICTURE...")
+            print("usage: notice_matrix [--each N] [--say] [--real] [--draw FOLDER] ITEMS.json PICTURE...")
             exit(CommandLine.arguments.contains { ["-h", "--help"].contains($0) } ? 0 : 2)
+        }
+        if let folder {
+            guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: arguments[1]) as CFURL, nil), let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { print("not a picture: \(arguments[1])"); exit(1) }
+            do {
+                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+                for notice in notices {
+                    try NSBitmapImageRep(cgImage: covered(image, title: notice.title, text: notice.body).0).representation(using: .png, properties: [:])!
+                        .write(to: folder.appendingPathComponent(notice.kind + ".png"))
+                }
+            } catch { print("not drawn: \(error.localizedDescription)"); exit(1) }
+            print("\(notices.count) notices drawn")
+            return
         }
         var sent = OwnNotices()
         for notice in notices { sent.add(title: notice.title, body: notice.body) }

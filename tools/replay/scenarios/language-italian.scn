@@ -1,0 +1,89 @@
+# The game in Italian, where several stats have the English words: told once. With the page gone before the second look it waits for the next.
+# The pages are as read from a film, with the differences from the worn items changed.
+screen tunic ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.498 0.261 0.90 Tunica di Macha Folle
+0.470 0.286 0.90 Esclusivo
+0.498 0.350 0.90 Tunica maledetta di un seguace di Macha, la grande strega.
+0.181 0.389 0.90 STATISTICHE
+wide 0.26
+0.486 0.416 0.90 PS: -150 (-125) Mana: -150 (-136) Att: 0 (-14)
+0.248 0.442 0.90 Mag: 0 (-14)
+0.582 0.443 0.90 Dif: 140 (-178) Res: 210 (-136)
+0.487 0.469 0.90 Guardia: -1% (-3)
+0.145 0.518 0.90 DETAILS
+0.467 0.549 0.90 Categoria Torso
+0.527 0.582 0.90 Ottenuto 2026-01-01
+0.511 0.617 0.90 Slot 0/0
+0.547 0.646 0.90 Max: 4
+0.437 0.678 0.90 Utilizzabile da Maghi
+0.421 0.712 0.90 Materiali
+0.672 0.711 0.90 Anima Grande
+0.705 0.738 0.90 Minerale di Avalon
+0.287 0.803 0.90 APPRAISER'S LOUPE
+0.759 0.803 0.90 BLOCCA
+0.285 0.863 0.90 CIANFRUSAGLIA
+0.760 0.863 0.90 AL DEPOSITO
+0.260 0.952 0.90 SCARTA
+0.733 0.952 0.90 SMANTELLA
+screen veil ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.495 0.261 0.90 Velo di Macha
+0.470 0.286 0.90 Esclusivo
+0.517 0.310 0.90 8
+0.498 0.350 0.90 Copricapo maledetto di un seguace di Macha, la grande
+0.500 0.374 0.90 strega.
+0.183 0.412 0.90 STATISTICHE
+wide 0.26
+0.487 0.440 0.90 Mana: 48 (+29) Dif: 72 (-788) Res: 198 (-315)
+0.484 0.466 0.90 Dex: o (-84) Guardia: 0% (-15)
+0.147 0.515 0.90 DETAILS
+0.465 0.547 0.90 Categoria Testa
+0.528 0.580 0.90 Ottenuto 2026-01-01
+0.501 0.615 0.90 Slot 0/0
+0.546 0.643 0.90 Max: 3
+0.435 0.676 0.90 Utilizzabile da Maghi
+0.421 0.709 0.90 Materiali
+0.672 0.709 0.90 Anima Grande
+0.705 0.735 0.90 Minerale di Avalon
+0.285 0.801 0.90 APPRAISER'S LOUPE
+0.733 0.802 0.90 TO BLOCCA
+0.276 0.860 0.90 * CIANFRUSAGLIA
+0.760 0.860 0.90 AL DEPOSITO
+0.260 0.950 0.90 SCARTA
+0.733 0.949 0.90 SMANTELLA
+screen boots ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.497 0.261 0.90 Stivali dell'Hobgoblin
+0.500 0.324 0.90 Stivali di un hobgoblin.
+0.181 0.364 0.90 STATISTICHE
+wide 0.26
+0.254 0.392 0.90 Dif: 30 (-597)
+0.598 0.392 0.90 Res: 20 (-603) Dex: 2 (-78)
+0.486 0.419 0.90 Crit: 0% (-2)
+0.147 0.467 0.90 DETAILS
+0.479 0.498 0.90 Categoria Gambe
+0.527 0.532 0.90 Ottenuto 2026-01-01
+0.429 0.564 0.90 Utilizzabile da Ladri
+0.421 0.599 0.90 Materiali
+0.606 0.599 0.90 Cuoio
+0.287 0.664 0.90 APPRAISER'S LOUPE
+0.733 0.664 0.90 O BLOCCA
+0.287 0.722 0.90 CIANFRUSAGLIA
+0.760 0.723 0.90 AL DEPOSITO
+0.260 0.812 0.90 SCARTA
+0.733 0.812 0.90 SMANTELLA
+screen map ocr=400
+plain
+0.50 0.50 0.90 Mappa
+at 0.5 tunic
+at 0.7 map
+at 6 veil
+at 14 boots
+end 20
+never 0 6 TOLD  Orna is not in English
+once 6 12 TOLD  Orna is not in English
+once 0 end TOLD  Orna is not in English

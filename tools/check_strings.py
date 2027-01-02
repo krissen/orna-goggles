@@ -39,7 +39,7 @@ NOT_SHOWN = {
     # The file of the item list
     "read-items.json",
     # About: links, the developer's names there, the projects thanked and the file of their licences
-    "https://github.com/krissen/goggles-of-minor-insight", "#documentation", "/issues", "/blob/HEAD/docs/privacy.md", "goggles.gomi.app@gmail.com", "mailto:\\(Self.email)?subject=GoMI", "Discord", "krissen.", "Reddit", "u/krisniem",
+    "https://github.com/krissen/goggles-of-minor-insight", "#documentation", "/issues", "/issues/8", "/blob/HEAD/docs/privacy.md", "goggles.gomi.app@gmail.com", "mailto:\\(Self.email)?subject=GoMI", "Discord", "krissen.", "Reddit", "u/krisniem",
     "https://www.reddit.com/user/krisniem", "Bluesky", "@hurlumhei.bsky.social", "https://bsky.app/profile/hurlumhei.bsky.social", "doc.on.doc", "arrow.up.right",
     "YACO (OrnaCodex), 67au", "Orna Fight Tracker, Pokrzywnik", "Cinzel Decorative, Merriweather Sans", "THIRD-PARTY-NOTICES", "md",
     "OrnaCodex (YACO)", "OrnaCodex", "SIL Open Font License 1.1",
@@ -47,7 +47,7 @@ NOT_SHOWN = {
     "of Minor Insight", "Goggles of Minor Insight", "-testNotification", "BuildInfo", "CFBundleShortVersionString", "txt", "unknown",
     "version \\(version), build \\(built.trimmingCharacters(in: .whitespacesAndNewlines))",
     "ANGUISH", "Achievements", "CinzelDecorative-Bold", "DateTimeOriginal", "EVENTS", "GUILDS",
-    "captureByStops", "stopSignal", "stopSignalTime", "stopVibration", "ownNotices", "wars-before-joining.json", "goggles.vibrations", "stop signal", "war read", "record read", "item read", "stopHold", "stopLimit", "goggles.looks", "goggles.stops", "quietAfterReading", "war-read", "read-again", "stop", "stops-read", "capture-stopped",
+    "captureByStops", "stopSignal", "stopSignalTime", "stopVibration", "ownNotices", "wars-before-joining.json", "goggles.vibrations", "stop signal", "war read", "record read", "item read", "stopHold", "stopLimit", "goggles.looks", "goggles.stops", "quietAfterReading", "war-read", "read-again", "stop", "stops-read", "capture-stopped", "language", "STATS",
     "stop on the war page", "eyeglasses", "backpack", "chart.line.uptrend.xyaxis", "shield.lefthalf.filled",
     "exclamationmark.triangle.fill", "checkmark.circle.fill",
     "Icon test", "Leaderboards", "MerriweatherSansRoman-Light", "PLAYER", "Player Record", "RANKINGS", "STATISTICS",

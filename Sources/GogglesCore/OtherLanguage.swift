@@ -9,6 +9,11 @@ import Foundation
 /// The item's name says nothing: an item keeps the one it had in the language it was picked up in.
 /// Measured with tools/measure_language.swift.
 public enum OtherLanguage {
+    public static var title: String { String(localized: "Orna is not in English") }
+    public static var detail: String {
+        String(localized: "Goggles can only read the game in English. Change Language in Orna, under Options, Gameplay. Items with a quality keep their names.")
+    }
+
     /// Words of a page in English, each in view where the stats stand below the top: one of them is enough to know it by.
     private static let english = ["Inventory", "STATS", "ADORNMENTS", "ANGUISHED", "Equip place", "Acquired", "Useable by"]
 
@@ -28,5 +33,27 @@ public enum OtherLanguage {
         }
         // Where every label is as in English, the stats' own heading has been read and is not.
         return heading(foot + 0.03...foot + 0.2) && (foreign.count * 2 >= labels.count || heading(top - 0.05...top - 0.01))
+    }
+}
+
+/// Says once in a capture that the game is not in English.
+public struct OtherLanguageTeller {
+    /// The page is seen once, and a second look at it is wanted: a still page sends no frame of its own accord.
+    public private(set) var doubtful = false
+    private var told = false, english = Date.distantPast
+    /// A page in English read so many seconds ago says that the game is in English.
+    private static let recent: TimeInterval = 20
+    public init() {}
+
+    /// A reading of the screen shown at `seen`: of an item's page in another language, or in English. True when it is to be told.
+    public mutating func tells(other: Bool, english item: Bool, seen: Date) -> Bool {
+        if item { english = max(english, seen) }
+        guard other, !told, seen.timeIntervalSince(english) > Self.recent else {
+            doubtful = false
+            return false
+        }
+        told = doubtful
+        doubtful.toggle()
+        return told
     }
 }

@@ -1,0 +1,95 @@
+# A war that has just been read is quiet, and an item's page in another language is told of all the same.
+# The second look at a page that stands still waits until 10 s after the last page of the war. Names and numbers are invented.
+screen top ocr=400
+0.24 0.128 0.95 KINGDOM WAR
+0.52 0.222 1.00 VS
+0.27 0.245 0.99 NORTHREACH
+0.75 0.246 0.99 SOUTHMARCH
+0.78 0.281 0.98 9
+0.10 0.337 0.67 Level 592
+0.90 0.337 0.68 Level 593
+0.50 0.424 1.00 DEFEAT
+0.28 0.584 0.99 Attack
+0.72 0.584 0.99 Defense
+0.22 0.641 0.95 NORTHREACH
+0.40 0.672 0.99 QUEEN
+0.40 0.690 0.68 VS
+0.40 0.709 1.00 KING
+0.40 0.737 0.84 REPLAY
+0.20 0.714 0.24 Alder
+0.20 0.731 0.18 Level 250 Deity Ursa
+0.70 0.714 0.85 Birch the Tall
+0.70 0.730 0.74 Level 250 Beowulf Hydrus
+0.53 0.810 0.67 VS
+0.28 0.823 0.88 Cedar
+0.76 0.817 0.93 Dogwood
+screen further ocr=400
+0.53 0.336 0.66 VS
+0.28 0.350 0.85 Cedar
+0.27 0.365 0.76 Level 250 Realmshifter Dorado
+0.76 0.344 0.91 Dogwood
+0.56 0.416 0.64 VS
+0.56 0.448 0.85 REPLAY
+0.27 0.440 0.9 Elm
+0.79 0.440 0.23 Fir
+0.56 0.716 0.64 VS
+0.20 0.730 0.9 Elm
+0.80 0.730 0.23 Fir
+line 0.794
+screen defence ocr=400
+0.28 0.275 0.99 Attack
+0.72 0.275 0.99 Defense
+0.18 0.334 0.94 - SOUTHMARCH
+0.65 0.363 0.99 KING
+0.66 0.382 0.65 VS
+0.65 0.401 0.99 QUEEN
+0.66 0.429 0.85 REPLAY
+0.32 0.413 0.89 Birch the Tall
+0.32 0.429 0.76 Beowulf Hydrus
+0.84 0.413 0.25 Alder
+0.84 0.429 0.19 Deity Ursa
+0.46 0.478 0.67 VS
+0.46 0.509 0.86 REPLAY
+0.21 0.510 0.23 Dogwood
+0.75 0.510 0.93 Cedar
+0.56 0.586 0.64 VS
+0.20 0.600 0.90 Hazel
+0.80 0.600 0.90 Ivy
+0.21 0.730 0.90 Dogwood
+0.75 0.730 0.90 Cedar
+0.48 0.717 0.60 VS
+line 0.783
+screen hood ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.497 0.262 0.90 Caperuza de Acólito
+0.502 0.286 0.90 * 10
+0.498 0.324 0.90 Una caperuza polvorienta de un seguidor de Mammon.
+0.175 0.365 0.90 ATRIBUTOS
+0.380 0.392 0.90 Def: 95 (-775) Res: 242 (-289)
+0.733 0.391 0.90 Des: 0 (-84)
+0.486 0.418 0.90 Guardia: 0% (-15)
+0.147 0.467 0.90 DETAILS
+0.432 0.498 0.90 Emplazamiento Cabeza
+0.522 0.532 0.90 Adquirido 2026-01-01
+0.536 0.565 0.90 Utilizable por Usuarios de magia
+0.413 0.599 0.90 Materiales
+0.599 0.599 0.90 Plata
+0.601 0.625 0.90 • Runita
+0.607 0.651 0.90 Cuero
+0.287 0.717 0.90 LUPA DE VALORADOR
+0.735 0.718 0.90 #O BLOQUEAR
+0.285 0.775 0.90 MARCAR COMO BASURA
+0.760 0.774 0.90 MANDAR AL ALMACÉN
+0.260 0.865 0.90 TIRAR
+0.735 0.865 0.90 DESMANTELAR
+at 0.5 top
+at 3 further
+at 5.5 defence
+at 32 top
+at 36 hood
+end 52
+expect 0 32 pairs in each list.
+never 32 end TOLD  Kingdom war
+never 0 36 TOLD  Orna is not in English
+once 36 end TOLD  Orna is not in English

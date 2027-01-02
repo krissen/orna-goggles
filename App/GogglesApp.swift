@@ -208,7 +208,7 @@ final class Capture: NSObject, ObservableObject {
     @Published var asksDay = false
     var chosenDay: String?
     /// What has been read from the screenshots chosen last, until it is told.
-    private var told: (opened: Int, chosen: Int, names: [String], pairs: Int, headless: Bool)?
+    private var told: (opened: Int, chosen: Int, names: [String], pairs: Int, headless: Bool, notEnglish: Bool)?
 
     override init() {
         super.init()
@@ -237,7 +237,7 @@ final class Capture: NSObject, ObservableObject {
         FrameSink.note("screenshots read: \(found.names.count) items, \(Int(found.pairs)) war pairs, \(found.days.count) days of the record, \(Int(found.undated)) without a date")
         rank = RankStore.load()
         wars = WarStore.load()
-        told = (images.count, screenshots.count, found.names, found.pairs, found.headless)
+        told = (images.count, screenshots.count, found.names, found.pairs, found.headless, found.notEnglish)
         chosenDay = nil
         if found.undated > 0 {
             FrameSink.note("screenshots: asks which day")
@@ -277,11 +277,13 @@ final class Capture: NSObject, ObservableObject {
                 if !war.isComplete { lines.append(String(localized: "The ends of both lists were not seen, so there may be more pairs.")) }
             }
         }
-        if told.names.isEmpty, told.headless {
+        if told.notEnglish {
+            lines.append(OtherLanguage.detail)
+        } else if told.names.isEmpty, told.headless {
             lines.append(String(localized: "An item screenshot starts below the item's name. Take it from the top of the item, with “Inventory” showing."))
         } else if told.names.isEmpty, days.isEmpty, notSaved == 0, told.pairs == 0, !noWars { lines.append(String(localized: "No item, player record or kingdom war was found in them.")) }
         let nothing = told.names.isEmpty && days.isEmpty && notSaved == 0 && told.pairs == 0 && !noWars
-        Notices.shared.show(Notice(nothing ? String(localized: "Nothing was found in the screenshots.") : String(localized: "Screenshots read"),
+        Notices.shared.show(Notice(nothing && told.notEnglish ? OtherLanguage.title : nothing ? String(localized: "Nothing was found in the screenshots.") : String(localized: "Screenshots read"),
                                    detail: lines.joined(separator: "\n"), failed: nothing || told.opened < told.chosen || notSaved > 0 || noWars || noRecord && !days.isEmpty))
         status = lines.dropFirst().joined(separator: " ")
     }
@@ -603,6 +605,9 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
     private var undated: [(found: [(box: CGRect, text: String)], image: CIImage)] = []
     /// Whether one of the screenshots being read shows an item's stats without its header.
     private var headless = false
+    /// Touched only on `queue`: one of the chosen screenshots is of an item in another language than English.
+    private var notEnglish = false
+    private var language = OtherLanguageTeller()
     /// The war screens among the screenshots being read. They are filed when all are read, so that those before the
     /// first one that names the kingdoms go to its war. Nil during a capture, when each screen is filed as it comes.
     private var warScreens: [War.Screen]?
@@ -642,6 +647,7 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
             (lastWarStop, heldNotice) = (.distantPast, nil)
             (tracker, waiting, listed) = (Tracker(), nil, nil)
             announcer.restart()
+            language = OtherLanguageTeller()
             raids = RaidReader(names: Catalog.bundled.raids)
             (recordEnd, recordTold, ranksTold, warTeller, warVisit) = (false, 0, false, WarTeller(), PageVisit())
             correctedLines = []
@@ -985,7 +991,7 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
     private static let ownNoticesKey = "ownNotices"
 
     /// Reads pictures the player chose, with nothing held from before, and returns the names it gave.
-    func read(screenshots: [CIImage]) async -> (names: [String], days: [String], undated: Int, pairs: Int, headless: Bool) {
+    func read(screenshots: [CIImage]) async -> (names: [String], days: [String], undated: Int, pairs: Int, headless: Bool, notEnglish: Bool) {
         await withCheckedContinuation { done in
             queue.async { [self] in
                 (tracker, waiting, listed) = (Tracker(), nil, nil)
@@ -993,7 +999,7 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
                 (recordEnd, recordTold, ranksTold, bannerNoted, askewNoted) = (false, 0, false, false, false)
                 (recordDays, undated) = ([], [])
                 warScreens = []
-                headless = false
+                (headless, notEnglish) = (false, false)
                 let names: [String] = screenshots.compactMap { image in
                     // A screenshot says when it was taken, and its record belongs to that day.
                     let taken = (image.properties["{Exif}"] as? [String: Any])?["DateTimeOriginal"] as? String
@@ -1004,7 +1010,7 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
                 if !undated.contains(where: { log.holds(Self.screen($0.found, in: $0.image), events: Catalog.bundled.events) }) { undated = [] }
                 let pairs = file(War.filingOrder(warScreens ?? [])).pairs
                 warScreens = nil
-                done.resume(returning: (names, recordDays, undated.count, pairs, headless))
+                done.resume(returning: (names, recordDays, undated.count, pairs, headless, notEnglish))
             }
         }
     }
@@ -1039,7 +1045,7 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         // On a page read by stops everything is read in the order it was seen: a frame older than the newest stop shows nothing
         // the stop did not, unless a doubted reading asks for a second look, and a later one waits for the stops. Not while a
         // raid may start: the stops then wait for the live frames.
-        if scrolled != nil, arrival < lastShown, !tracker.doubtful, !announcer.doubtful { waiting = nil; return }
+        if scrolled != nil, arrival < lastShown, !tracker.doubtful, !announcer.doubtful, !language.doubtful { waiting = nil; return }
         let behind = scrolled != nil && !raids.awaitsStart(at: Date()) && looks.sync { reader.waiting } > 0
         // A frame from before the newest stop of the War page shows nothing the stop did not. A later one waits while
         // stops are read, or it would only hold those up, and is not dropped: the page may now stand still. It waits for 10 s
@@ -1109,13 +1115,22 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         } else if ItemScreen.isUnread(lines, underNotice: covered != nil) {
             Self.note("item screenshot with a header that did not read as an item's")
         }
+        let assesses = Part.inventory.isOn()
+        if assesses {
+            let other = OtherLanguage.isItem(found)
+            if sampleBuffer == nil, stop == nil {
+                if other, !notEnglish { Self.note("item screenshot in another language than English") }
+                notEnglish = notEnglish || other
+            } else if language.tells(other: other, english: lines.contains { $0.hasPrefix("STATS") }, seen: shownAt) {
+                notify(OtherLanguage.title, detail: OtherLanguage.detail, kind: .item, id: "language", logged: "that the game is not in English")
+            }
+        }
         // A stop's record is completed where its war is read.
         let ocrSeconds = Date().timeIntervalSince(started)
 
         // The last valid item stays when the item screen is no longer visible (rename dialog, keyboard).
         // The item stays held while its screen is scrolled, and the adornment rows that pass are collected.
         var changed: String?
-        let assesses = Part.inventory.isOn()
         let band = Adornments.readable(width: image.extent.width, height: image.extent.height)
         let reading = assesses ? Optional(tracker.read(lines: lines, whole: read.filter { band.contains($0.0) }.map(\.1), underNotice: covered != nil)) : nil
         if reading?.scan != nil { lastSeen = Date() }
@@ -1171,7 +1186,7 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         }
         if let notice {
             var told = notice
-            var logged = announcer.outcome == .unassessable ? "of an item with nothing to assess" : "of an item that is not in the catalog"
+            var logged = announcer.outcome == .unassessable ? "of an item with nothing to assess" : notice.title == Announcer.foreignName.title ? "of an item whose name is not in English" : "of an item that is not in the catalog"
             if let screen = reading?.screen, reading?.scan == nil, screen.random {
                 Self.note("randomly generated item, not assessed")
                 logged = "of a randomly generated item"
@@ -1239,7 +1254,7 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
         // A still screen sends no second frame, so a doubted reading is looked at again, or the item before it would keep its name.
         // Before another frame is taken up, which begins a record of its own.
         finishReading(found, war: isWar)
-        if assesses, tracker.doubtful || announcer.doubtful, waiting == nil, sampleBuffer != nil || stop != nil, let (frame, at) = looks.sync(execute: { latest.map { ($0, arrived) } }) { consider(frame, at: at) }
+        if assesses, tracker.doubtful || announcer.doubtful || language.doubtful, waiting == nil, sampleBuffer != nil || stop != nil, let (frame, at) = looks.sync(execute: { latest.map { ($0, arrived) } }) { consider(frame, at: at) }
         return changed
     }
 

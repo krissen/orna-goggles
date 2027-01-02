@@ -44,6 +44,12 @@ public struct Announcer {
         public init(title: String, detail: String) { (self.title, self.detail) = (title, detail) }
     }
 
+    /// What is said of an item whose name has letters that no English name has.
+    public static var foreignName: Notice {
+        Notice(title: String(localized: "Name not in English"),
+               detail: String(localized: "Goggles only knows the English names. An item with a quality keeps the name it had when you found it."))
+    }
+
     /// `items` is the tracker's count of held items. `still` is a picture that no second reading follows: a screenshot.
     /// Nil when there is nothing new to tell.
     public mutating func take(_ reading: Tracker.Reading, items: Int, template: String, quality: QualityChoice = .lowest,
@@ -111,6 +117,7 @@ public struct Announcer {
             }
             (name, searching, lastUnknown, outcome) = ("", false, screen.displayName, found)
             insert = screen.displayName
+            if found == .unlisted, Catalog.bundled.isForeign(screen.displayName) { return Self.foreignName }
             let why = switch outcome {
             case .random: String(localized: "A randomly generated item cannot be assessed.")
             case .unlisted: String(localized: "Not in the catalog.")

@@ -10,7 +10,8 @@
 // with the left edge, middle, height on the screen (0 is the top) and height of every line. A file of the app's screen texts
 // (screen.txt) has no places, and is not taken.
 //
-// Each picture told of gets a row, "TOLD file@seconds". The last row counts pictures, those told of, those that read as an
+// Each picture told of gets a row, "TOLD file@seconds", and each page in English whose item has a name with letters that no
+// English name has a row "NAME file@seconds: name". The last row counts pictures, those told of, those that read as an
 // item in English, and those that are both, which is always an error. A folder of the game in English must give none told of.
 
 import AVFoundation
@@ -77,7 +78,8 @@ struct Reading: Codable {
             guard let reading else { failed += 1; return }
             count += 1
             if let out, let data = try? JSONEncoder().encode(reading) { out.write(data + Data("\n".utf8)) }
-            let item = ItemScreen(lines: reading.lines.map(\.text)) != nil
+            let screen = ItemScreen(lines: reading.lines.map(\.text)), item = screen != nil
+            if let name = screen?.displayName, Catalog.bundled.isForeign(name) { print("NAME \(reading.name): \(name)") }
             let other = OtherLanguage.isItem(reading.found)
             if other { told += 1; print("TOLD \(reading.name)\(item ? " READS AS ENGLISH" : "")") }
             if item { english += 1 }

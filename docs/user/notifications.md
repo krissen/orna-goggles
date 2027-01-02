@@ -4,7 +4,7 @@ The app sends notifications of what it has read, and iOS shows them over the gam
 
 | Switch | What it sends |
 |---|---|
-| Item notifications | A notification for each item. With it off, the name still goes to the keyboard. |
+| Item notifications | A notification for each item, and one when the game is not in English. With it off, the name still goes to the keyboard. |
 | Record notifications | A notification when the app sees the player record, when the ranks are read, and when the record is saved. It is saved as soon as its last line is read. If you leave before that, the app waits 20 seconds after it last saw the page. |
 | War notifications | All war notifications and the scroll-on signal. Off hides the other war rows, which keep your choices. The signal and the three vibrations stay while Item notifications or Record notifications is on, since they serve those too. |
 | The scan starts | A notification when the app sees the war page. |

@@ -36,10 +36,13 @@ public struct Catalog {
     /// The events' names as YACO spells them. Not every event is there: "Frostfallen" is not.
     public let events: [String]
     private let byName: [String: [CatalogItem]]
+    /// Every letter that stands in an item's English name.
+    private let letters: Set<Character>
 
     public init(items: [CatalogItem], raids: [String] = [], events: [String] = []) {
         (self.items, self.raids, self.events) = (items, raids, events)
         byName = Dictionary(grouping: items) { Self.key($0.name) }
+        letters = Set(byName.keys.joined().filter(\.isLetter))
     }
 
     /// Names are looked up without regard to case or to which apostrophe is used.
@@ -53,6 +56,10 @@ public struct Catalog {
         else { return Catalog(items: []) }
         return Catalog(items: file.items, raids: file.raids ?? [], events: file.events ?? [])
     }()
+
+    /// Whether the name has a letter that no English name has: an item with a quality keeps the name it had in the language
+    /// the game stood in when it was found.
+    public func isForeign(_ name: String) -> Bool { !letters.isEmpty && Self.key(name).contains { $0.isLetter && !letters.contains($0) } }
 
     /// Items whose name is `name` without the element words in front of it. "Angelic Arisen Qatvanga" finds
     /// "Arisen Qatvanga": element prefixes are not in the catalog, Arisen variants are.

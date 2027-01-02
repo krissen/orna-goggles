@@ -1,0 +1,29 @@
+# A screenshot of an item's page in another language gives the answer on Start, and no notification.
+screen hood ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.497 0.262 0.90 Caperuza de Acólito
+0.502 0.286 0.90 * 10
+0.498 0.324 0.90 Una caperuza polvorienta de un seguidor de Mammon.
+0.175 0.365 0.90 ATRIBUTOS
+0.380 0.392 0.90 Def: 95 (-775) Res: 242 (-289)
+0.733 0.391 0.90 Des: 0 (-84)
+0.486 0.418 0.90 Guardia: 0% (-15)
+0.147 0.467 0.90 DETAILS
+0.432 0.498 0.90 Emplazamiento Cabeza
+0.522 0.532 0.90 Adquirido 2026-01-01
+0.536 0.565 0.90 Utilizable por Usuarios de magia
+0.413 0.599 0.90 Materiales
+0.599 0.599 0.90 Plata
+0.601 0.625 0.90 • Runita
+0.607 0.651 0.90 Cuero
+0.287 0.717 0.90 LUPA DE VALORADOR
+0.735 0.718 0.90 #O BLOQUEAR
+0.285 0.775 0.90 MARCAR COMO BASURA
+0.760 0.774 0.90 MANDAR AL ALMACÉN
+0.260 0.865 0.90 TIRAR
+0.735 0.865 0.90 DESMANTELAR
+screenshots 0.5 hood
+end 3
+once 0 end , not in English
+never 0 end TOLD  Orna is not in English

@@ -1,0 +1,34 @@
+# An item found while the game was in another language keeps that name: told as such when the name has letters that no English name has.
+# Without such a letter it is not in the catalog, as before. The numbers are invented.
+screen accents ocr=400
+0.50 0.094 0.90 Ornate Túnica de Acólito
+0.50 0.116 0.90 Inventory
+0.50 0.261 0.90 Ornate Túnica de Acólito
+0.50 0.279 0.90 Level 10
+0.50 0.501 0.90 STATS
+0.50 0.528 0.90 Def: 1 001 (-385) Res: 1 001 (+278) Dex: 40 (-100)
+0.50 0.555 0.90 Ward: 0% (-25)
+0.50 0.604 0.90 DETAILS
+0.50 0.634 0.90 Equip place Torso
+0.50 0.703 0.90 Slots 0/3
+0.50 0.732 0.90 Max: 3
+screen ascii ocr=400
+0.50 0.094 0.90 Scudo di Macha
+0.50 0.116 0.90 Inventory
+0.50 0.261 0.90 Scudo di Macha
+0.50 0.279 0.90 Level 10
+0.50 0.501 0.90 STATS
+0.50 0.528 0.90 Def: 1 001 (-385) Res: 1 001 (+278) Dex: 40 (-100)
+0.50 0.555 0.90 Ward: 0% (-25)
+0.50 0.604 0.90 DETAILS
+0.50 0.634 0.90 Equip place Head
+0.50 0.703 0.90 Slots 0/3
+0.50 0.732 0.90 Max: 3
+at 0.5 accents
+at 8 ascii
+end 14
+once 0 8 TOLD  Name not in English
+never 0 8 Not in the catalog
+once 8 end TOLD  Scudo di Macha: Not in the catalog.
+never 0 end TOLD  Orna is not in English
+once 0 end log   notice of an item whose name is not in English
