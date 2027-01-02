@@ -211,6 +211,16 @@
         }
       }
     },
+    "Dismiss the hint about names" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stäng tipset om namn"
+          }
+        }
+      }
+    },
     "Everything is processed and stored on your phone. Nothing is sent to me." : {
       "localizations" : {
         "sv" : {
@@ -400,6 +410,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Högst kostnad först"
+          }
+        }
+      }
+    },
+    "Names can be misread. If your kingdom has a web page for its wars, the app can fetch the spelling there." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namn kan bli fellästa. Har riket en webbsida för sina krig kan appen hämta stavningen där."
           }
         }
       }

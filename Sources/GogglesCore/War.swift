@@ -1053,6 +1053,13 @@ public struct WarLog: Equatable, Codable {
         return rosters.mapValues { $0.sorted() }
     }
 
+    /// Whether the War page says that the names can be fetched: over the pairs of a war, until names have been
+    /// fetched or brought by an import, or the player has dismissed it. One page of a tracker names the kingdom and
+    /// those it has met, so a player who has fetched once knows the way, whichever kingdoms are still missing.
+    public func hintsAtNames(over war: War, dismissed: Bool) -> Bool {
+        !dismissed && !war.lines.isEmpty && rosters.values.allSatisfy(\.isEmpty)
+    }
+
     /// Takes in rosters, and writes the wars read so far by them.
     public mutating func learn(_ new: [String: [String]]) {
         rosters.merge(new) { Array(Set($0 + $1)).sorted() }

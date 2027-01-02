@@ -79,6 +79,9 @@ struct WarView: View {
     @AppStorage(WarLog.Entry.Table.csv.key) private var tableAsFile = WarLog.Entry.Table.csv.asFileByDefault
     @AppStorage(WarLog.Entry.Table.markdown.key) private var markdownAsFile = WarLog.Entry.Table.markdown.asFileByDefault
     @AppStorage(NoticeChoice.war.key) private var warNotices = true
+    /// Kept on this phone only, like which parts have been seen: it is not a setting of the export.
+    @AppStorage("namesHintDismissed") private var namesHintDismissed = false
+    @State private var showsNames = false
     @Environment(\.look) private var look
 
     /// The lists as the game names them, and last the pairs whose list is not known.
@@ -218,6 +221,31 @@ struct WarView: View {
         }
     }
 
+    /// Two buttons of their own: the words lead to Names, the cross puts the hint away for good.
+    private var namesHint: some View {
+        HStack(spacing: 8) {
+            Button {
+                FrameSink.note("war page: the hint about names opened")
+                showsNames = true
+            } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Image(systemName: "info.circle").foregroundStyle(.tint).accessibilityHidden(true)
+                    Text("Names can be misread. If your kingdom has a web page for its wars, the app can fetch the spelling there.")
+                        .lookFont(.footnote).frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .bareButton()
+            Button {
+                namesHintDismissed = true
+            } label: {
+                Image(systemName: "xmark").foregroundStyle(.tint).frame(minWidth: 44, minHeight: 44)
+            }
+            .bareButton()
+            .accessibilityLabel("Dismiss the hint about names")
+        }
+        .listRowBackground(look == .system ? nil : Look.bar)
+    }
+
     @State private var keptFile = KeptState()
 
     var body: some View {
@@ -255,6 +283,9 @@ struct WarView: View {
                     if lines.isEmpty {
                         Text("No pairs of this war are read. Scroll Attack and Defense to their ends in the game.").footerFont()
                     }
+                }
+                if capture.wars.hintsAtNames(over: entry.war, dismissed: namesHintDismissed) {
+                    Section { namesHint }
                 }
                 if !lines.isEmpty {
                     // One list at a time, as in the game: both under each other is a long page.
@@ -347,6 +378,8 @@ struct WarView: View {
         }
         .keptWarning(WarStore.file, $keptFile) { capture.wars = WarStore.load() }
         .themedPage()
+        .navigationDestination(isPresented: $showsNames) { TrackerNamesPage(capture: capture) }
+        .onChange(of: namesHintDismissed) { FrameSink.note("war page: the hint about names dismissed") }
         // Scrolling the page puts the keyboard away; nothing else on the page does.
         .scrollDismissesKeyboard(.immediately)
         .alert("Correct the name", isPresented: Binding(get: { correcting != nil }, set: { if !$0 { correcting = nil } }), presenting: correcting) { read in

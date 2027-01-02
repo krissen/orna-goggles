@@ -1,16 +1,17 @@
-// The first launch in the simulator, as tools/intro_probe.sh runs it: when iOS asks about notifications beside the
-// introduction (issue #184). `probeOut` is the folder for the pictures.
+// What only a tap can show, in the simulator, as tools/intro_probe.sh runs it: when iOS asks about notifications beside
+// the introduction (issue #184), and the two buttons of the War page's hint about names (issue #183). `probeOut` is the
+// folder for the pictures.
 
 import XCTest
 
 final class Probe: XCTestCase {
     private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
-    private func launch() -> XCUIApplication {
+    private func launch(_ arguments: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
         let app = XCUIApplication()
         // Whatever the language of the Mac, since the buttons are found by their words.
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         app.launch()
         return app
     }
@@ -55,5 +56,51 @@ final class Probe: XCTestCase {
         picture("shown-again")
         app.buttons["Got it"].tap()
         XCTAssertFalse(springboard.alerts.firstMatch.waitForExistence(timeout: 8), "asked a second time")
+    }
+
+    /// Run after the others: the introduction is seen and the question answered. The wars are the preview's, invented.
+    func testNamesHint() {
+        let kingdom = ["-part-kingdom", "<true/>"]
+        var app = launch(kingdom)
+        var hint = app.buttons.containing(NSPredicate(format: "label CONTAINS 'Names can be misread'")).firstMatch
+        var cross = app.buttons["Dismiss the hint about names"]
+        openWar(app)
+        scroll(app, to: cross)
+        XCTAssert(hint.isHittable && cross.isHittable, "no hint")
+        XCTAssert(cross.frame.width >= 44 && cross.frame.height >= 44, "the cross is \(cross.frame.size)")
+        XCTAssertFalse(hint.frame.intersects(cross.frame), "the words and the cross lie over each other")
+        XCTAssertNotEqual(hint.label, cross.label)
+        picture("names-hint")
+
+        hint.tap()
+        XCTAssert(app.buttons["Fetch names"].waitForExistence(timeout: 20), "the words did not open Names")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssert(cross.waitForExistence(timeout: 20), "opening Names took the hint away")
+
+        cross.tap()
+        XCTAssert(cross.waitForNonExistence(timeout: 20), "the cross left the hint")
+        XCTAssertFalse(app.buttons["Fetch names"].waitForExistence(timeout: 3), "the cross opened Names")
+        XCTAssertFalse(hint.exists)
+
+        app.terminate()
+        app = launch(kingdom)
+        hint = app.buttons.containing(NSPredicate(format: "label CONTAINS 'Names can be misread'")).firstMatch
+        cross = app.buttons["Dismiss the hint about names"]
+        openWar(app)
+        // The hint stands over the lists: with their picker in view it would be there.
+        scroll(app, to: app.buttons["Defense"])
+        XCTAssert(app.buttons["Defense"].isHittable)
+        XCTAssertFalse(hint.exists || cross.exists, "the hint came back")
+        picture("names-hint-dismissed")
+    }
+
+    private func openWar(_ app: XCUIApplication) {
+        let tab = app.tabBars.buttons["Kingdom"]
+        XCTAssert(tab.waitForExistence(timeout: 90), "no Kingdom tab")
+        tab.tap()
+    }
+
+    private func scroll(_ app: XCUIApplication, to element: XCUIElement) {
+        for _ in 0..<8 where !(element.exists && element.isHittable) { app.swipeUp(velocity: .slow) }
     }
 }
