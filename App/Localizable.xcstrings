@@ -211,6 +211,16 @@
         }
       }
     },
+    "Dismiss the hint about names" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stäng tipset om namn"
+          }
+        }
+      }
+    },
     "Everything is processed and stored on your phone. Nothing is sent to me." : {
       "localizations" : {
         "sv" : {
@@ -400,6 +410,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Högst kostnad först"
+          }
+        }
+      }
+    },
+    "Names can be misread. The app can fetch their spelling from your kingdom's web page." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namn kan bli fellästa. Appen kan hämta stavningen från rikets webbsida."
           }
         }
       }

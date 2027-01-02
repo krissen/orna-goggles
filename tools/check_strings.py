@@ -63,7 +63,7 @@ NOT_SHOWN = {
     "nameTemplate", "goggles_\\(stamp.string(from: Date())).json", "raid", "raid-alone", "raid-duo", "this-raid", "from-now-on", "chevron.left", "chevron.right", "chevron.down", "now", "total", "raids.json", "rank", "rank.json", "saveDiagnostics", "savePlace", "values", "celestial", "quality untold", "quality \\(Int(scan.result.range.lowerBound)) to \\(Int(scan.result.range.upperBound))%", "yyMMdd_HHmmss", "yyyy-MM-dd",
     "{Exif}",
     "wishlistMark", "wishlists.json", "weapon", "off_hand", "head", "torso", "legs", "accessory", ".json",
-    "Attack", "DEFEAT", "DRAW", "Defense", "KINGDOM WAR", "START RAID", "VICTORY", "VS", ".png", ".csv", ".md", " -", "https", "https://", "war", "warTracker", "wars.json", "wishlistsChanged",
+    "Attack", "DEFEAT", "DRAW", "Defense", "KINGDOM WAR", "START RAID", "VICTORY", "VS", ".png", ".csv", ".md", " -", "https", "https://", "war", "warTracker", "wars.json", "wishlistsChanged", "namesHintDismissed",
     # the trial reading at capture start, and the kinds of reading in the log
     "CITextImageGenerator", "inputText", "inputFontSize", "Kingdom War", "live", "screenshot", "trial",
     # the system's reports and the shared log: words for the log
