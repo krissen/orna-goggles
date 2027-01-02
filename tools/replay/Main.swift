@@ -292,9 +292,11 @@ private struct Scenario {
         RunLoop.main.run()
     }
 
-    /// An older app's answer has no `headless`.
+    /// An older app's answer has no `headless` and no `notEnglish`.
     private static func headless(_ result: Any) -> String {
-        Mirror(reflecting: result).children.first { $0.label == "headless" }.map { ", headless \($0.value)" } ?? ""
+        Mirror(reflecting: result).children.map { child in
+            child.label == "headless" ? ", headless \(child.value)" : child.label == "notEnglish" && child.value as? Bool == true ? ", not in English" : ""
+        }.joined()
     }
 
     private static func play(_ scenario: Scenario, to sink: FrameSink) {

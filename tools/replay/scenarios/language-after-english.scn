@@ -1,0 +1,53 @@
+# An item's page in another language just after one in English is not told of, and is when that is 20 s ago. Names and numbers are invented.
+screen elsewhere ocr=400
+0.30 0.150 0.90 Achievements
+0.50 0.300 0.90 Gladiator VIII
+0.40 0.330 0.90 Defeat 25 000 players
+0.50 0.480 0.90 Master Angler VI
+0.40 0.510 0.90 Catch 400 fish
+0.50 0.660 0.90 The Explorer VII
+0.40 0.690 0.90 Explore 10 000 areas
+screen helmet ocr=400
+0.50 0.094 0.90 Ornate Taranis Hood
+0.50 0.116 0.90 Inventory
+0.50 0.261 0.90 Ornate Taranis Hood
+0.50 0.279 0.90 Level 10
+0.50 0.501 0.90 STATS
+0.50 0.528 0.90 Def: 1 001 (-385) Res: 1 001 (+278) Dex: 40 (-100)
+0.50 0.555 0.90 Ward: 0% (-25)
+0.50 0.604 0.90 DETAILS
+0.50 0.634 0.90 Equip place Head
+0.50 0.703 0.90 Slots 0/3
+0.50 0.732 0.90 Max: 3
+screen hood ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.497 0.262 0.90 Caperuza de Acólito
+0.502 0.286 0.90 * 10
+0.498 0.324 0.90 Una caperuza polvorienta de un seguidor de Mammon.
+0.175 0.365 0.90 ATRIBUTOS
+0.380 0.392 0.90 Def: 95 (-775) Res: 242 (-289)
+0.733 0.391 0.90 Des: 0 (-84)
+0.486 0.418 0.90 Guardia: 0% (-15)
+0.147 0.467 0.90 DETAILS
+0.432 0.498 0.90 Emplazamiento Cabeza
+0.522 0.532 0.90 Adquirido 2026-01-01
+0.536 0.565 0.90 Utilizable por Usuarios de magia
+0.413 0.599 0.90 Materiales
+0.599 0.599 0.90 Plata
+0.601 0.625 0.90 • Runita
+0.607 0.651 0.90 Cuero
+0.287 0.717 0.90 LUPA DE VALORADOR
+0.735 0.718 0.90 #O BLOQUEAR
+0.285 0.775 0.90 MARCAR COMO BASURA
+0.760 0.774 0.90 MANDAR AL ALMACÉN
+0.260 0.865 0.90 TIRAR
+0.735 0.865 0.90 DESMANTELAR
+at 0.5 helmet
+at 4 hood
+moving 6 14 hood
+at 16 elsewhere
+at 26 hood
+end 32
+never 0 26 TOLD  Orna is not in English
+once 26 end TOLD  Orna is not in English

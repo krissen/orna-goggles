@@ -1,0 +1,80 @@
+# The game in Spanish: told once that it has to be in English, at the second look at the first page, and not at the pages after it.
+# The pages are as read from a film, with the differences from the worn items changed.
+screen hood ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.497 0.262 0.90 Caperuza de Acólito
+0.502 0.286 0.90 * 10
+0.498 0.324 0.90 Una caperuza polvorienta de un seguidor de Mammon.
+0.175 0.365 0.90 ATRIBUTOS
+0.380 0.392 0.90 Def: 95 (-775) Res: 242 (-289)
+0.733 0.391 0.90 Des: 0 (-84)
+0.486 0.418 0.90 Guardia: 0% (-15)
+0.147 0.467 0.90 DETAILS
+0.432 0.498 0.90 Emplazamiento Cabeza
+0.522 0.532 0.90 Adquirido 2026-01-01
+0.536 0.565 0.90 Utilizable por Usuarios de magia
+0.413 0.599 0.90 Materiales
+0.599 0.599 0.90 Plata
+0.601 0.625 0.90 • Runita
+0.607 0.651 0.90 Cuero
+0.287 0.717 0.90 LUPA DE VALORADOR
+0.735 0.718 0.90 #O BLOQUEAR
+0.285 0.775 0.90 MARCAR COMO BASURA
+0.760 0.774 0.90 MANDAR AL ALMACÉN
+0.260 0.865 0.90 TIRAR
+0.735 0.865 0.90 DESMANTELAR
+screen robe ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.498 0.260 0.90 Túnica de Acólito
+0.502 0.287 0.90 * 10
+0.500 0.324 0.90 Una polvorienta túnica de un seguidor de Mammon.
+0.175 0.365 0.90 ATRIBUTOS
+0.486 0.392 0.90 PS: 0 (-35) Maná: 0 (-46) Ata: o (-14) Mag: 0 (-14)
+0.487 0.418 0.90 Def: 95 (-205) Res: 242 (-117) Guardia: 0% (-2)
+0.147 0.467 0.90 DETAILS
+0.420 0.498 0.90 Emplazamiento Torso
+0.522 0.532 0.90 Adquirido 2026-01-01
+0.536 0.565 0.90 Utilizable por Usuarios de magia
+0.413 0.599 0.90 Materiales
+0.599 0.599 0.90 Plata
+0.587 0.625 0.90 • Runita
+0.606 0.651 0.90 Cuero
+0.287 0.717 0.90 LUPA DE VALORADOR
+0.733 0.718 0.90 TO BLOQUEAR
+0.285 0.775 0.90 MARCAR COMO BASURA
+0.760 0.774 0.90 MANDAR AL ALMACÉN
+0.260 0.865 0.90 TIRAR
+0.735 0.865 0.90 DESMANTELAR
+screen staff ocr=400
+plain
+0.136 0.115 0.90 Inventario
+0.498 0.260 0.90 Báculo de Acólito
+0.500 0.286 0.90 * 10
+0.498 0.324 0.90 Un báculo anudado de un seguidor de Mammon.
+0.175 0.365 0.90 ATRIBUTOS
+0.487 0.392 0.90 Ata: 0 (-173) Mag: 242 (-28)
+0.147 0.441 0.90 DETAILS
+0.418 0.472 0.90 Emplazamiento Arma
+0.522 0.506 0.90 Adquirido 2026-01-01
+0.484 0.539 0.90 Categoría Báculos
+0.538 0.573 0.90 Utilizable por Usuarios de magia
+0.410 0.607 0.90 Materiales
+0.601 0.607 0.90 Plata
+0.614 0.633 0.90 Runita
+0.618 0.658 0.90 Madera
+0.287 0.725 0.90 LUPA DE VALORADOR
+0.735 0.725 0.90 •O BLOQUEAR
+0.285 0.783 0.90 MARCAR COMO BASURA
+0.760 0.783 0.90 MANDAR AL ALMACÉN
+0.260 0.873 0.90 TIRAR
+0.733 0.873 0.90 DESMANTELAR
+at 0.5 hood
+at 6 robe
+at 12 staff
+end 18
+once 0 6 TOLD  Orna is not in English
+never 6 end TOLD  Orna is not in English
+once 0 end log   notice that the game is not in English
+never 0 end Not in the catalog

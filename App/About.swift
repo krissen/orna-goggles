@@ -39,6 +39,7 @@ struct AboutView: View {
                 link("Documentation", Self.repository + "#documentation")
                 link("Report a fault", Self.repository + "/issues")
                 link("Source code", Self.repository)
+                link("Other languages", Self.repository + "/issues/8")
             } header: {
                 Heading("Help")
             } footer: {

@@ -7109,6 +7109,56 @@
           }
         }
       }
+    },
+    "Orna is not in English" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orna är inte på engelska"
+          }
+        }
+      }
+    },
+    "Goggles can only read the game in English. Change Language in Orna, under Options, Gameplay. Items with a quality keep their names." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goggles kan bara läsa spelet på engelska. Byt Language i Orna, under Options, Gameplay. Föremål med kvalitet behåller sina namn."
+          }
+        }
+      }
+    },
+    "Name not in English" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namnet är inte på engelska"
+          }
+        }
+      }
+    },
+    "Goggles only knows the English names. An item with a quality keeps the name it had when you found it." : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goggles känner bara till de engelska namnen. Ett föremål med kvalitet behåller det namn det hade när du hittade det."
+          }
+        }
+      }
+    },
+    "Other languages" : {
+      "localizations" : {
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Andra språk"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
