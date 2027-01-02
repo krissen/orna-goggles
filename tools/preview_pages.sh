@@ -566,8 +566,9 @@ if [ -n "${PREVIEW_PROBE:-}" ]; then
     }
     step "building"
     probe build-for-testing
-    # In this order: a clean installation closed with the button, another one dragged down, then the file emptied.
-    for name in testButton testDragged testEmptiedFile; do
+    # In this order: a clean installation closed with the button, another one dragged down, the file emptied, and the
+    # War page of that installation.
+    for name in testButton testDragged testEmptiedFile testNamesHint; do
         step "$name"
         case $name in
         testDragged) xcrun simctl uninstall "$device" preview.goggles ;;
