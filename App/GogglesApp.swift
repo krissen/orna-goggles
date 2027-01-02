@@ -1666,8 +1666,8 @@ final class FrameSink: NSObject, SCStreamOutput, @unchecked Sendable {
             }
             let count = log.measurements.last { $0.day == day }?.stats.count ?? 0
             recordSeen = live && log.holds(screen, events: Catalog.bundled.events)
-            // A still page gives one reading, which does not end a visit: one that read the record ends with its look too.
-            if recordSeen, recordVisit.begins(seen: seen) || recordRead && recordDay == nil { openRecord(log, seen: seen) }
+            // A still page gives one reading, which does not end a visit: one that read the record, or is quiet, ends with its look too.
+            if recordSeen, recordVisit.begins(seen: seen) || (recordRead || recordQuiet) && recordDay == nil { openRecord(log, seen: seen) }
             if changed {
                 if live { recordUnsaved = true } else { FrameSink.note("record: saved, \(Int(count)) values for the day") }
             }
