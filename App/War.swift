@@ -230,7 +230,7 @@ struct WarView: View {
             } label: {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Image(systemName: "info.circle").foregroundStyle(.tint).accessibilityHidden(true)
-                    Text("Names can be misread. The app can fetch their spelling from your kingdom's web page.")
+                    Text("Names can be misread. If your kingdom has a web page for its wars, the app can fetch the spelling there.")
                         .lookFont(.footnote).frame(maxWidth: .infinity, alignment: .leading)
                 }
             }

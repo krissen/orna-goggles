@@ -414,12 +414,12 @@
         }
       }
     },
-    "Names can be misread. The app can fetch their spelling from your kingdom's web page." : {
+    "Names can be misread. If your kingdom has a web page for its wars, the app can fetch the spelling there." : {
       "localizations" : {
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Namn kan bli fellästa. Appen kan hämta stavningen från rikets webbsida."
+            "value" : "Namn kan bli fellästa. Har riket en webbsida för sina krig kan appen hämta stavningen där."
           }
         }
       }
