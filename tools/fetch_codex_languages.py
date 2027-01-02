@@ -19,7 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.append(str(pathlib.Path(__file__).resolve().parent))  # -I leaves it out
 import usage
 
-LANGUAGES = "en de fr es it pt-br nl nb pl cs hu ro id vi ru uk ja ko zh-hans zh-hant".split()
+LANGUAGES = ["en", "de", "fr", "es", "it", "pt-br", "nl", "nb", "pl", "cs", "hu", "ro", "id", "vi", "ru", "uk", "ja", "ko", "zh-hans", "zh-hant"]
 # One with every stat, and one with three.
 ITEMS = ["mammons-sword", "aaru-helmet"]
 
