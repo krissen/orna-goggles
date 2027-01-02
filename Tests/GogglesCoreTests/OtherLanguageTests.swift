@@ -204,11 +204,19 @@ final class OtherLanguageTests: XCTestCase {
         XCTAssertLessThanOrEqual(Announcer.foreignName.detail.count, 255)
     }
 
+    /// The names are of the test's own catalog, since the real one is not in the repository. Together they have every English letter.
     func testANameWithOtherLettersIsForeign() {
-        for name in ["Túnica de Acólito", "Меч Маммона", "슈페리어", "Superior Schädel"] { XCTAssertTrue(Catalog.bundled.isForeign(name), name) }
+        let catalog = Catalog(items: ["Mochi’s Sweetroll", "Quick Brown Fox", "Jumps Over the Lazy Dog"].map { CatalogItem(id: $0, name: $0, stats: [:], boss: 0) })
+        for name in ["Túnica de Acólito", "Меч Маммона", "슈페리어", "Superior Schädel"] { XCTAssertTrue(catalog.isForeign(name), name) }
         for name in ["Mochi’s Sweetroll", "Mochi's Sweetroll", "Godforged Angelic Arisen Qatvanga", "Bag of Tricks (2)", "Scudo di Macha"] {
-            XCTAssertFalse(Catalog.bundled.isForeign(name), name)
+            XCTAssertFalse(catalog.isForeign(name), name)
         }
-        XCTAssertFalse(Catalog.bundled.items.contains { Catalog.bundled.isForeign($0.name) })
+        XCTAssertFalse(Catalog(items: []).isForeign("Túnica de Acólito"), "nothing is known without a catalog")
+    }
+
+    func testNoNameOfTheCatalogIsForeign() throws {
+        try XCTSkipIf(Catalog.bundled.items.isEmpty, "no catalog: run tools/import_yaco.py")
+        for item in Catalog.bundled.items { XCTAssertFalse(Catalog.bundled.isForeign(item.name), item.name) }
+        for name in ["Túnica de Acólito", "Superior Schädel"] { XCTAssertTrue(Catalog.bundled.isForeign(name), name) }
     }
 }
